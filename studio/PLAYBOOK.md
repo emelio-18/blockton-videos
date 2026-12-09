@@ -1,0 +1,110 @@
+# Old Blockton studio: how to make and schedule one episode
+
+Each scheduled run makes ONE new episode of the "In this village…" series and schedules it on
+YouTube + TikTok (through Buffer) for the time slot named in the run's instructions.
+The owner is Stan (Jamaica). He is not watching: never stop to ask him anything; decide, and say what you decided.
+
+## Hard rules (from Stan)
+- Blender + code only. Never Higgsfield or any AI video generator.
+- "Perfect rendering": check the work (stills at full size, speech check, final-file checks) before it goes out.
+- Not made for kids, and no 18+ restriction. Public.
+- 720x1280, 30 fps, about 28-35 s.
+- New story every time: read `studio/episodes.json` and never repeat a premise.
+- After posting, give a title + description for TikTok, YouTube Shorts and Instagram (Instagram is posted by Stan by hand).
+
+## 0. Setup (≈1 min)
+```
+cd <repo>/studio && bash setup.sh        # ends with SETUP-DONE; work folder is /home/claude/work
+```
+The repo is github.com/emelio-18/blockton-videos (public). If it is not already on disk, `git clone` it.
+Everything below runs in `/home/claude/work`. `ref/` holds two earlier full episodes (ep3, ep4) to borrow from
+(paths inside them say /home/claude/ep3 or ep4; change to /home/claude/work if you copy code).
+
+## 1. Story + narration (≈20 min)
+Format that works (measured: "10 Words A Day" got 1,255 YouTube views, 18 s average TikTok watch):
+- Line 1 is the hook: "In this village, <one strange rule with a NUMBER>." The number is shown floating above heads all episode.
+- Escalate with 2-3 villagers bending the rule (Uncle, Grandma, the narrator "I" = hero, girl, v1, v2, grandpa).
+- Grandma usually wins in a surprising way. The white duck (red scarf) is always the final twist,
+  and speaks ONE short line in a deep voice (id `D1`, e.g. "Too tall.", "Bless you.", "Your turn.").
+- Last line `L15`: "Comment A if you <x>. B if you <y>."  Keep ~14-16 lines, 8-12 words max per line, total 28-34 s.
+- Plain English, short words. The narrator voice is a Mandarin voice reading normal English (slight accent). Do not write broken English.
+Fresh premise seeds (use one, or invent; check episodes.json): everyone gets one wish per year / laughing makes you float /
+your shadow does your chores / the loudest person sleeps outside / rain only falls on liars / you age backwards on your birthday /
+whoever finds the golden egg rules for a day / every lie makes your hat taller / dumplings grant one hour of flying /
+every step costs a coin / the moon visits the best cook / winter lasts until someone laughs.
+
+Edit the `L=[...]` list in `voice.py` (id, text, pause after), run `python3 voice.py`.
+It tries several voice blends/speeds and keeps the take the speech checker hears exactly ("match 1.00").
+If a line keeps mis-hearing, reword it (e.g. "nine hats" -> "ten hats"). `L15` gets a phoneme fix so "A" is said as the letter.
+Output: `vo.wav` + `tl.json` (word timings; scenes are timed with `S('L5',3)` = start of word 3 of L5, `E('L5')` = end).
+
+## 2. Scenes (≈45 min)
+`ep.py` (currently the snowball episode) is the template. Keep everything above `# ---- coins`-style episode props and
+the `SH.sort(...)` tail; replace props and `@shot(...)` functions.
+Kit API (kit.py):
+- `Char(who,jacket,pants,clasp,scale,hair)`; who = hero/girl/uncle/grandma/grandpa/v1/v2. Cast already built in ep.py.
+- `c.pose(x,y,z,ry,lean,side,aL=(fwd,side,inward),aR=…,lL,lR,head=(nod,turn,tilt),sq,crouch,pitch, pin='R',pk=1)`
+  Signs: +lean / +pitch tip FORWARD; +head[0] nods DOWN (negative = look up); ry=0 faces camera.
+  `pinch(t)` = hand on nose pose. `c.expr(face)`: smile blink happy talk sad flat shock scream mute angry shout brave
+  (+ hero 'sly', uncle 'proud'/'shy').
+- `Duck()`: `duck.pose(x,y,ry,z,nod,turn,open_,bob,sc)`, `duck.w[0/1]` wings, `duck.neck`, `duck.top()`.
+- Numbers above heads: `num(c,value,scale,dz,col=None)` or `c.num.set(text,pos,cam,scale,col)`; red '#ff4a2a' for zero/loss.
+- `Tower(V,3,flag).set(floors,pos,ry=…)` = background houses; `town((1,2,1,2))` sets the 4 towers.
+- `st.look(pos,target,lens)`, `st.fill(pos,target,energy,size,col)`; light modes 'day','dusk','morning','night'.
+- `burst(t,t0,center,r,h,size,n,dur)` = snow puffs; helpers sm/mix/vm/pop/pulse/wob/shake/add; `cards['A'/'B']` signs.
+- Vertical frame: visible width ≈ distance×13.5/lens, height ≈ distance×24/lens. Keep numbers and faces inside.
+- `@shot(name,start,light,[visible things],snow)`. Things not listed are hidden. Change visibility only at cuts.
+Checking (do all of these, fix, repeat):
+1. `SPP=4 W=270 python3 ep.py stills s1 <times…>` then `python3 sheet.py s1.jpg 7 "s1/*.png"` and LOOK at the sheet.
+2. `python3 ep.py prev` (every 3rd frame, low res) -> contact sheets of `prev/*.jpg` for motion problems.
+3. `SPP=5 W=720 python3 ep.py stills f1 <10-14 key times>` and look at them full size.
+Things that went wrong before: numbers cut off at frame edge or covering faces, arms through heads, hair through hats,
+roof tips floating, objects passing through bodies, props popping in mid-shot, snow puffs over faces, captions over faces,
+duck too close to camera (fills frame), feathers/coins too big. Shorts are watched small: make the main action big and centred.
+
+## 3. Render (≈1 h 50 min for ~1000 frames at ~7 s/frame)
+`(SPP=5 nohup setsid python3 ep.py video 0 99999 > render.log 2>&1 &)` then call `bash waitr.sh` over and over
+(each call waits ~9 min, restarts the render if it died, prints progress). It resumes from saved frames.
+Stay in the turn while it renders (a background program is stopped soon after your reply ends). Do sound and captions meanwhile
+(run them with `nice -n 10` so the render keeps speed). Look at a contact sheet of finished frames once or twice.
+
+## 4. Sound + captions (during the render)
+- `audio.py`: synth helpers at top (pluck, flute, pad, drum, wood, gong, whoosh, popn, bell, quack, splat, crunch, laugh,
+  jingle, choo (sneeze), gasp, creak, stomp…); write the episode's music (`daysec(...)`) and effects under `# ---- music`/`# ---- effects`.
+  Effects must NOT sit on top of key words. `python3 audio.py && bash master.sh` -> −14 LUFS `mixn.wav` + what the speech
+  checker hears per line. If a word mis-hears in the mix but not in `vo.wav`, lower nearby music/effects or lift the word
+  (see the `for i_,w_,g_ in(...)` boost loop in ref/ep4_audio.py).
+- `caps.py`: set `KEY` (highlighted words) and `Y` (caption height per line; default 905, use ~1090-1150 when a face is mid-frame,
+  155 for the CTA). `python3 caps.py`. Extra on-screen sound words: see ref/ep4_caps_with_sfx_words.py.
+
+## 5. Export + final checks
+`bash export.sh village-<slug>` -> prints missing frames (must be []), black/freeze lines (must be none), −14 LUFS,
+what a listener hears (must match the script), and makes `final.jpg` (27 frames). LOOK at final.jpg (captions on faces? overlaps?).
+If something is wrong and fixable, fix and re-render only the affected frames (delete those PNGs, run the render again).
+
+## 6. Post (Buffer)
+1. `cp village-<slug>.mp4 <repo>/ && cd <repo> && git pull --rebase && git add … studio/episodes.json && git commit && git push origin main`
+   (add the episode to `studio/episodes.json` in the same commit). Commit messages end with the attribution lines from the session.
+   Check `curl -sL https://raw.githubusercontent.com/emelio-18/blockton-videos/main/<file> | sha256sum` equals the local file.
+2. Buffer org "My organization" `6b1744f496e194e446833873`. YouTube "Old Blockton" `6b1745805ead0a865d4ea149`,
+   TikTok "blockton3" `6b1745c05ead0a865d4ea752`. Timezone America/Jamaica (UTC−05:00). Slots 07:30, 13:00, 20:00 daily.
+3. If the target slot is still ≥3 min away: `create_post` on both channels with `schedulingType: automatic`,
+   `mode: customScheduled`, `dueAt: <YYYY-MM-DD>T<HH:MM>:00-05:00` (the run's slot).
+   If the slot has passed: `mode: shareNow` and tell Stan it went out late.
+   `assets: [{"video":{"url":"https://raw.githubusercontent.com/emelio-18/blockton-videos/main/<file>"}}]`
+   YouTube metadata: `{"youtube":{"type":"short","title":…,"categoryId":"24","madeForKids":false,"privacy":"public","notifySubscribers":true}}`.
+   TikTok: no metadata needed. (`upload_asset` does not work with this connector; the url form does.)
+4. YouTube allows ~3 posts per rolling 24 h through Buffer. If a post comes back with "daily posting limit", use `edit_post`
+   with `mode: customScheduled` and a `dueAt` just after the 3rd-most-recent YouTube post turns 24 h old.
+5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
+Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
+emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
+
+## 7. Report to Stan (SendUserMessage)
+Short: episode title, when it will post (or links if live), the three titles+descriptions (TikTok, YouTube Shorts, Instagram
+Reels caption), and any problem. Send the mp4 with SendUserFile for Instagram.
+
+## Time budget and fallbacks
+Run starts ~4 h 40 min before the slot. If the render has not started 2 h 15 min before the slot, simplify (fewer/shorter shots,
+keep ≤ 900 frames). Never post a video that failed the checks: if it cannot be fixed in time, post it late rather than broken,
+and say so. If setup, Buffer or git fails, report exactly what failed to Stan.

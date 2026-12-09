@@ -1,0 +1,34 @@
+{
+    "episodes": [
+        {
+            "file": "village-10-words-a-day.mp4",
+            "title": "10 Words A Day",
+            "hook": "In this village, you only get 10 words a day",
+            "twist": "saved 3 years of words, spent 10,950 on one word; duck"
+        },
+        {
+            "file": "village-growing-house.mp4",
+            "title": "Your House Grows When You Help",
+            "hook": "your house grows a floor every time you help someone",
+            "twist": "hero cheats, storm; duck"
+        },
+        {
+            "file": "village-tallest-is-king.mp4",
+            "title": "The Tallest Person Is King",
+            "hook": "the tallest person is king, so everybody cheats",
+            "twist": "secret legs, crown falls down a tiny hole, duck fetches it and becomes king"
+        },
+        {
+            "file": "village-sneeze-coins.mp4",
+            "title": "Every Sneeze Costs 100 Coins",
+            "hook": "every sneeze costs 100 coins",
+            "twist": "Grandma held it 40 years, fluffy duck makes her sneeze, all coins land on the duck"
+        },
+        {
+            "file": "village-one-snowball.mp4",
+            "title": "One Snowball A Year",
+            "hook": "you get one snowball a year",
+            "twist": "Grandma saved 80 years of snowballs in her shed and throws them all; duck saves his and throws it at the camera"
+        }
+    ]
+}
