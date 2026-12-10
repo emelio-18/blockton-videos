@@ -28,6 +28,24 @@ Format that works (measured: "10 Words A Day" got 1,255 YouTube views, 18 s aver
   and speaks ONE short line in a deep voice (id `D1`, e.g. "Too tall.", "Bless you.", "Your turn.").
 - Last line `L15`: "Comment A if you <x>. B if you <y>."  Keep ~14-16 lines, 8-12 words max per line, total 28-34 s.
 - Plain English, short words. The narrator voice is a Mandarin voice reading normal English (slight accent). Do not write broken English.
+
+### Open and close loops (Stan's rule: every script is written this way)
+Every line must ANSWER the question the last line left in the viewer's head AND open a NEW one ("wait, what?").
+The viewer can never reach a point where nothing is unanswered, so they can't scroll away. Close the last loop only in the
+duck's line; the comment line (L15) opens one more question for the comments.
+How to write it: next to each line, write the question it leaves open. If a line leaves no question (just description),
+cut it or rewrite it. Use turns: "But…", "Then…", "So…", "Until…", "Only one…". Hold back the WHY: show the effect first,
+explain one line later. Keep a visible open loop on screen the whole time (the number above heads, an object everyone wants).
+Example (the sneeze episode, annotated):
+  "Every sneeze costs 100 coins."        -> who pays? what happens?
+  "So nobody sneezes. Ever."             -> ever? how?
+  "Grandma hasn't sneezed in 40 years."  -> what does that make her?
+  "So she's the richest one in the village." -> what could go wrong?
+  "Then a duck walked in. A very fluffy duck." -> uh oh… who will sneeze?
+  "I held it. Uncle held it. But Grandma…" -> (sneeze) -> where do 40 years of coins go?
+  "…they all landed on the duck."        -> so who's rich now? how does Grandma feel?
+  "And Grandma? She feels amazing." / duck: "Bless you." -> closes it; L15 opens the comments.
+Avoid a line that closes everything mid-video (e.g. explaining the whole twist early). The twist answer comes in the last 6 s.
 Fresh premise seeds (use one, or invent; check episodes.json): everyone gets one wish per year / laughing makes you float /
 your shadow does your chores / the loudest person sleeps outside / rain only falls on liars / you age backwards on your birthday /
 whoever finds the golden egg rules for a day / every lie makes your hat taller / dumplings grant one hour of flying /
