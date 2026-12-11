@@ -87,7 +87,7 @@ while t<b1+.3: put(mus,drum(70,.4,.2),t,.34 if k%2==0 else .22); put(mus,pluck(p
 daysec(S('L10')-.1,S('L12')-.15,A2,.65); put(mus,pad([50,57,62,66],S('L12')-S('L10')),S('L10'),.18)
 put(mus,pad([38,41,45,50],E('D1')-S('L12')+.4),S('L12')-.1,.2); t=S('L12',2); k=0
 while t<fl-.1: put(mus,drum(52,.9,.05),t,.3); t+=B; k+=1
-daysec(S('L15')-.1,tl['dur']-.55,A2,.65); put(mus,pluck(62,1.6),tl['dur']-.5,.4); put(mus,pluck(74,1.6),tl['dur']-.5,.35); put(mus,drum(78,.6,.1),tl['dur']-.5,.35)
+# ending: nothing after the duck's line; the video cuts straight back to the start (loop)
 # ---- effects
 put(fx,bell(1760,.6),S('L1',5),.025); put(fx,crunch(.4),S('L2')-.2,.12)
 put(fx,bell(1976,.8),S('L3',1),.06)
@@ -104,14 +104,12 @@ put(fx,crunch(.8),b1+.3,.25); put(fx,stomp(60),b1+.4,.3)
 put(fx,bell(1568,.6),S('L10',2),.06)
 put(fx,whoosh(.4,2000,600),cg-.4,.04); put(fx,splat(.2,.5),cg,.06); put(fx,quack(1.2),E('L11')+.08,.2)
 put(fx,whoosh(.35,300,5000),fl,.45); put(fx,splat(.5),fl+.3,.9); put(fx,crunch(.5),fl+.33,.5)
-for q in(1,6): t=S('L15',q); put(fx,whoosh(.25),t-.22,.14); put(fx,popn(420,.16),t-.08,.2)
-put(fx,whoosh(.3,500,3000),S('L15',6)+.7,.12)
 for s_ in('L3','L4','L6','L10','L11'): put(fx,whoosh(.2,500,3000),S(s_)-.19,.08)
 def verb(x,d=1.6,g=.2,hi=5000):
     n=int(d*SR); ir=np.stack([bp(rng.normal(size=n),250,hi)*np.exp(-np.arange(n)/SR*5.2/d) for _ in(0,1)],1); ir/=np.sqrt((ir**2).sum(0)); return x+g*np.stack([fftconvolve(x[:,c],ir[:,c])[:len(x)] for c in(0,1)],1)
 mus=verb(mus,1.8,.28); fx=verb(fx,1.2,.12)
 vo,_=sf.read('vo.wav'); vo=resample_poly(vo,2,1); v=np.zeros(N); v[:min(N,len(vo))]=vo[:N]; v=bp(v,85)
-k=int(.12*SR); env=np.convolve(np.abs(v),np.ones(k)/k,'same'); duck=1-.58*np.clip(env/.06,0,1); duck=np.convolve(duck,np.ones(k)/k,'same'); q0=int((S('L15',6)+.05)*SR); v[q0:]*=np.interp(np.arange(len(v)-q0)/SR,[0,.15,.7,.9],[1,1.3,1.3,1]); e0=int((S('L12')-.3)*SR); tail=np.ones(N); tail[e0:]=.68; duck=duck*tail; 
+k=int(.12*SR); env=np.convolve(np.abs(v),np.ones(k)/k,'same'); duck=1-.58*np.clip(env/.06,0,1); duck=np.convolve(duck,np.ones(k)/k,'same'); e0=int((S('L12')-.3)*SR); tail=np.ones(N); tail[e0:]=.68; duck=duck*tail; 
 
 
 for i_,w_,g_ in(('L3',1,1.3),('L5',2,1.25),('L5',4,1.25),('L11',4,1.4),('L12',0,1.5),('L1',7,1.3),('L1',8,1.3)):

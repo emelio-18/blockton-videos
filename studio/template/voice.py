@@ -16,8 +16,7 @@ L=[("L1","In this village, you get one snowball a year.",.2),
 ("L10","Now nobody laughs at Grandma.",.5),
 ("L11","And the duck? He caught one.",.3),
 ("L12","He has been saving it all year.",.6),
-("D1","Your turn.",.7),
-("L15","Comment A if you save it. B if you throw it.",.55)]
+("D1","Your turn.",.25)]
 def trim(a): i=np.where(np.abs(a)>.012)[0]; return a[max(0,i[0]-240):i[-1]+800]
 norm=lambda s: re.sub(r"[^a-z0-9 ]","",s.lower().replace("ten ","10 ")).split()
 def score(h,t):

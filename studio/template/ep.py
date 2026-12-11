@@ -196,16 +196,6 @@ def N_(t):
     bpy.context.view_layer.update(); hp=duck.neck.matrix_world@Vector((0,0,1.25))
     if t<fl: ball(0,hp,.95)
     else: v=t-fl; u=min(1,v/.3); ball(0,hp.lerp(Vector(cam.location)+Vector((0,.6,0)),u**1.5),.95)
-ca,cb=S('L15',1),S('L15',6)
-@shot('O',S('L15')-.12,'morning',[uncle,hero,duck,*TW,'cardA','cardB','balls'],.6)
-def O(t):
-    wings0(); town((2,1,1,2)); k=sm(t,S('L15'),tl['dur']); st.look(vm((0,-16.2,4.2),(0,-15.2,4.2),k),(0,1,3.9),26); a=pop(t,ca-.12,.4); b=pop(t,cb-.12,.4); hideballs()
-    uncle.pose(-2.6,0,ry=8,aR=(68,-4,34),aL=(68,-4,34),head=(10,0,0),**idle(t)); uncle.expr('proud'); p=(hand(uncle,'R',(0,-.2,-1.6))+hand(uncle,'L',(0,-.2,-1.6)))/2; ball(0,p+Vector((0,-.1,.5)),1.15)
-    tw=cb+.7; pp=throwpose(t,tw) if t>cb else {'aR':(6,8)}; hero.pose(2.4,-.6,ry=-8,aL=(6,8),**pp); hero.expr('sly' if t<tw else 'happy')
-    if t<tw+.02: ball(1,hand(hero,'R',(0,0,-1.95)),.95)
-    else: fly(1,t,tw+.02,(2.4,-1.4,3.4),(-6,-8,6),.5,1,.95)
-    duck.pose(.1,3.4,sc=.9,turn=12*wob(t,.45)); bpy.context.view_layer.update(); ball(2,duck.neck.matrix_world@Vector((0,0,1.25)),.85)
-    for o,q,x,y,z,on in((cards['A'],a,-2.6,-2.2,1.5,ca<t<cb-.2),(cards['B'],b,2.6,-2.4,1.4,t>cb)): o.location=(x,y,mix(-3,z,q)+.06*wob(t,1.2,x)); o.rotation_euler=(0,R(3*wob(t,.9,x)),0); o.scale=(.92*(1.12 if on else 1),)*3
 SH.sort(key=lambda s:s['s']); cur=None
 def frame(t):
     global cur

@@ -39,7 +39,7 @@ Format that works (measured: "10 Words A Day" got 1,255 YouTube views, 18 s aver
   loop and rewatch (his best videos average 94-102% of their length watched, so loops are what push them).
   So: NO spoken comment line and NO separate A/B card scene. The duck's line (`D1`) is the LAST thing, then a hard cut back
   to frame 0 within 0.3 s (no fade, no hold, no music tail). Show the A/B question only as on-screen text/cards that pop in
-  DURING the duck's line (e.g. top of frame "A = save it  B = throw it 👇"); the question also goes in the post text and the
+  DURING the duck's line (template caps.py already does this: set `CTA=(a,b)` at its top); the question also goes in the post text and the
   pinned comment. Best: make the duck's line or the last narration flow straight into the hook so the loop is seamless.
 - Delete the `L15` line from voice.py's list; keep the phoneme fix code harmless. Keep ~10-12 lines, 8-10 words max per line, total 20-25 s (≈600-750 frames; shorter render too).
 - Plain English, short words. The narrator voice is a Mandarin voice reading normal English (slight accent). Do not write broken English.
