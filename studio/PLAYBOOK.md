@@ -34,13 +34,20 @@ Format that works (measured: "10 Words A Day" got 1,255 YouTube views, 18 s aver
 - Escalate with 2-3 villagers bending the rule (Uncle, Grandma, the narrator "I" = hero, girl, v1, v2, grandpa).
 - Grandma usually wins in a surprising way. The white duck (red scarf) is always the final twist,
   and speaks ONE short line in a deep voice (id `D1`, e.g. "Too tall.", "Bless you.", "Your turn.").
-- Last line `L15`: "Comment A if you <x>. B if you <y>."  Keep ~10-12 lines, 8-10 words max per line, total 20-25 s (≈600-750 frames; shorter render too).
+- ENDING (from Stan's YouTube retention graphs, Dec 2026): on every video the audience falls off a cliff in the last 2-3 s,
+  exactly when the spoken "Comment A if… B if…" line and the A/B card scene play. People who stay that long would otherwise
+  loop and rewatch (his best videos average 94-102% of their length watched, so loops are what push them).
+  So: NO spoken comment line and NO separate A/B card scene. The duck's line (`D1`) is the LAST thing, then a hard cut back
+  to frame 0 within 0.3 s (no fade, no hold, no music tail). Show the A/B question only as on-screen text/cards that pop in
+  DURING the duck's line (e.g. top of frame "A = save it  B = throw it 👇"); the question also goes in the post text and the
+  pinned comment. Best: make the duck's line or the last narration flow straight into the hook so the loop is seamless.
+- Delete the `L15` line from voice.py's list; keep the phoneme fix code harmless. Keep ~10-12 lines, 8-10 words max per line, total 20-25 s (≈600-750 frames; shorter render too).
 - Plain English, short words. The narrator voice is a Mandarin voice reading normal English (slight accent). Do not write broken English.
 
 ### Open and close loops (Stan's rule: every script is written this way)
 Every line must ANSWER the question the last line left in the viewer's head AND open a NEW one ("wait, what?").
 The viewer can never reach a point where nothing is unanswered, so they can't scroll away. Close the last loop only in the
-duck's line; the comment line (L15) opens one more question for the comments.
+duck's line, which is the very end of the video (see ENDING above).
 How to write it: next to each line, write the question it leaves open. If a line leaves no question (just description),
 cut it or rewrite it. Use turns: "But…", "Then…", "So…", "Until…", "Only one…". Hold back the WHY: show the effect first,
 explain one line later. Keep a visible open loop on screen the whole time (the number above heads, an object everyone wants).
@@ -52,7 +59,7 @@ Example (the sneeze episode, annotated):
   "Then a duck walked in. A very fluffy duck." -> uh oh… who will sneeze?
   "I held it. Uncle held it. But Grandma…" -> (sneeze) -> where do 40 years of coins go?
   "…they all landed on the duck."        -> so who's rich now? how does Grandma feel?
-  "And Grandma? She feels amazing." / duck: "Bless you." -> closes it; L15 opens the comments.
+  "And Grandma? She feels amazing." / duck: "Bless you." -> closes it; hard cut back to the start.
 Avoid a line that closes everything mid-video (e.g. explaining the whole twist early). The twist answer comes in the last 6 s.
 Fresh premise seeds (prefer competition/cheating/one prize; use one, or invent; check episodes.json): whoever has the biggest dumpling is mayor / the last person awake owns the village for a day / the best kite flyer gets the golden roof / the person with the most friends gets the only umbrella / everyone gets one wish per year / laughing makes you float /
 your shadow does your chores / the loudest person sleeps outside / rain only falls on liars / you age backwards on your birthday /
@@ -84,6 +91,8 @@ Checking (do all of these, fix, repeat):
 1. `SPP=4 W=270 python3 ep.py stills s1 <times…>` then `python3 sheet.py s1.jpg 7 "s1/*.png"` and LOOK at the sheet.
 2. `python3 ep.py prev` (every 3rd frame, low res) -> contact sheets of `prev/*.jpg` for motion problems.
 3. `SPP=5 W=720 python3 ep.py stills f1 <10-14 key times>` and look at them full size.
+Pacing (retention dipped between 3 s and 12 s on the slower videos): something must visibly change every 2-3 s
+(a new cheat, the number jumping, a cut, a character reacting). No line that only sets the scene with nothing moving.
 Things that went wrong before: numbers cut off at frame edge or covering faces, arms through heads, hair through hats,
 roof tips floating, objects passing through bodies, props popping in mid-shot, snow puffs over faces, captions over faces,
 duck too close to camera (fills frame), feathers/coins too big. Shorts are watched small: make the main action big and centred.
