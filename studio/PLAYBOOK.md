@@ -8,7 +8,7 @@ The owner is Stan (Jamaica). He is not watching: never stop to ask him anything;
 - Blender + code only. Never Higgsfield or any AI video generator.
 - "Perfect rendering": check the work (stills at full size, speech check, final-file checks) before it goes out.
 - Not made for kids, and no 18+ restriction. Public.
-- 720x1280, 30 fps, about 28-35 s.
+- 720x1280, 30 fps, 20-25 s (shorter = more people watch to the end and rewatch; this is what YouTube rewards).
 - New story every time: read `studio/episodes.json` and never repeat a premise.
 - After posting, give a title + description for TikTok, YouTube Shorts and Instagram (Instagram is posted by Stan by hand).
 
@@ -23,10 +23,18 @@ Everything below runs in `/home/claude/work`. `ref/` holds two earlier full epis
 ## 1. Story + narration (≈20 min)
 Format that works (measured: "10 Words A Day" got 1,255 YouTube views, 18 s average TikTok watch):
 - Line 1 is the hook: "In this village, <one strange rule with a NUMBER>." The number is shown floating above heads all episode.
+- COLD OPEN (required, Dec 2026 stats: almost every video stalls at ~1,200 views = people swipe in the first second):
+  the first frame and the whole of line 1 show the CRAZIEST moment of the episode (a flash-forward of the climax:
+  Grandma flying, the hat tower falling, coins exploding…), mid-action, big and centred, with a sound hit at t=0.
+  No calm establishing shot, no slow camera move at the start. At the end of line 1, hard cut back to the start of the story.
+  How: make a shot at time 0 that calls the climax shot's function with a shifted time (e.g. `def X0(t): CLIMAX(t+offset)`)
+  and choose the offset so frame 0 is already the peak of the action. Start narration at ~0.05 s, no lead-in silence.
+- What has worked best: "The Tallest Person Is King" got ~3x the normal views. Prefer premises with a COMPETITION,
+  CHEATING, and EVERYONE FIGHTING OVER ONE PRIZE (a title, a crown, the last of something), with a visible score/number.
 - Escalate with 2-3 villagers bending the rule (Uncle, Grandma, the narrator "I" = hero, girl, v1, v2, grandpa).
 - Grandma usually wins in a surprising way. The white duck (red scarf) is always the final twist,
   and speaks ONE short line in a deep voice (id `D1`, e.g. "Too tall.", "Bless you.", "Your turn.").
-- Last line `L15`: "Comment A if you <x>. B if you <y>."  Keep ~14-16 lines, 8-12 words max per line, total 28-34 s.
+- Last line `L15`: "Comment A if you <x>. B if you <y>."  Keep ~10-12 lines, 8-10 words max per line, total 20-25 s (≈600-750 frames; shorter render too).
 - Plain English, short words. The narrator voice is a Mandarin voice reading normal English (slight accent). Do not write broken English.
 
 ### Open and close loops (Stan's rule: every script is written this way)
@@ -46,7 +54,7 @@ Example (the sneeze episode, annotated):
   "…they all landed on the duck."        -> so who's rich now? how does Grandma feel?
   "And Grandma? She feels amazing." / duck: "Bless you." -> closes it; L15 opens the comments.
 Avoid a line that closes everything mid-video (e.g. explaining the whole twist early). The twist answer comes in the last 6 s.
-Fresh premise seeds (use one, or invent; check episodes.json): everyone gets one wish per year / laughing makes you float /
+Fresh premise seeds (prefer competition/cheating/one prize; use one, or invent; check episodes.json): whoever has the biggest dumpling is mayor / the last person awake owns the village for a day / the best kite flyer gets the golden roof / the person with the most friends gets the only umbrella / everyone gets one wish per year / laughing makes you float /
 your shadow does your chores / the loudest person sleeps outside / rain only falls on liars / you age backwards on your birthday /
 whoever finds the golden egg rules for a day / every lie makes your hat taller / dumplings grant one hour of flying /
 every step costs a coin / the moon visits the best cook / winter lasts until someone laughs.
@@ -119,6 +127,7 @@ Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #rob
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
 
 ## 7. Report to Stan (SendUserMessage)
+Also give him ONE pinned-comment question to paste and pin on YouTube and TikTok (Buffer cannot pin comments), e.g. "Which one would you be: Grandma or Uncle? 👇", and remind him to reply to comments in the first hour after it posts.
 Short: episode title, when it will post (or links if live), the three titles+descriptions (TikTok, YouTube Shorts, Instagram
 Reels caption), and any problem. Send the mp4 with SendUserFile for Instagram.
 
