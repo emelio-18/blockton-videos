@@ -131,6 +131,10 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    TikTok: no metadata needed. (`upload_asset` does not work with this connector; the url form does.)
 4. YouTube allows ~3 posts per rolling 24 h through Buffer. If a post comes back with "daily posting limit", use `edit_post`
    with `mode: customScheduled` and a `dueAt` just after the 3rd-most-recent YouTube post turns 24 h old.
+   Buffer also refuses at create time with "maximum number of posts YouTube allows in a day (2)": it counts posts per
+   calendar day (America/Jamaica). Then put the YouTube post on the next day that has fewer than 2, at a time between
+   the slots (e.g. 10:15 or 16:30) so it does not land on top of another episode; keep TikTok at the slot time
+   unless another episode already sits there (then use a time between slots). Check `list_posts` first.
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
