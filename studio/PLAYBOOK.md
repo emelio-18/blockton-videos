@@ -135,6 +135,12 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    calendar day (America/Jamaica). Then put the YouTube post on the next day that has fewer than 2, at a time between
    the slots (e.g. 10:15 or 16:30) so it does not land on top of another episode; keep TikTok at the slot time
    unless another episode already sits there (then use a time between slots). Check `list_posts` first.
+   Seen 13 Dec 2026: Buffer ACCEPTED a 3rd YouTube post for the day at create time, but the posts that failed at send
+   time with "daily posting limit" (12 Dec 13:00, 13 Dec 10:15) each had 2 YouTube posts SENT in the 24 h before them;
+   every post that went through had at most 1. So treat the YouTube limit as 2 SENT posts per rolling 24 h: before
+   scheduling, count YouTube posts with status sent (or scheduled earlier) in the 24 h before your time, and if there
+   are already 2, move the post to a few minutes after the older one turns 24 h old. Also look for YouTube posts with
+   status error and tell Stan (they need to be rescheduled by hand or by a later run).
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
