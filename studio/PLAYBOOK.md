@@ -141,6 +141,9 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    scheduling, count YouTube posts with status sent (or scheduled earlier) in the 24 h before your time, and if there
    are already 2, move the post to a few minutes after the older one turns 24 h old. Also look for YouTube posts with
    status error and tell Stan (they need to be rescheduled by hand or by a later run).
+   Seen 15 Dec 2026: Buffer now refuses at create time with "maximum number of posts YouTube allows in a day (1)".
+   So plan for ONE YouTube post per calendar day (America/Jamaica) and >24 h after the previous one; the YouTube queue
+   is days behind TikTok, so list_posts first and take the first free day (e.g. 16:30). Tell Stan the YouTube date.
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
