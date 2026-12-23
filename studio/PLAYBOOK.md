@@ -147,6 +147,8 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    Seen 22 Dec 2026: Buffer's plan allows only 10 SCHEDULED posts per channel ("Scheduled posts limit reached. 10 of 10").
    The YouTube queue sits at 10, so create the TikTok post first; if YouTube is refused, wait (in the turn) until the next
    scheduled YouTube post sends (list_posts shows its dueAt; it frees a spot within ~1 min) and create it then.
+   Seen 23 Dec 2026: when that next send is hours away, a draft still works: `create_post` with `saveToDraft: true`
+   (full YouTube metadata) is accepted at 10/10. Tell Stan the draft is ready and the date to schedule it for.
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
