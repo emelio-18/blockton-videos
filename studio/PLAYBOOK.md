@@ -149,6 +149,9 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    scheduled YouTube post sends (list_posts shows its dueAt; it frees a spot within ~1 min) and create it then.
    Seen 23 Dec 2026: when that next send is hours away, a draft still works: `create_post` with `saveToDraft: true`
    (full YouTube metadata) is accepted at 10/10. Tell Stan the draft is ready and the date to schedule it for.
+   Seen 23 Dec 2026 (evening): the 10-post cap counts scheduled posts across ALL channels of the org, not per channel:
+   after a YouTube post sent (9 YouTube + 1 TikTok scheduled) YouTube was still refused at "10 of 10". So once the
+   TikTok post is created, expect the YouTube one to need the draft fallback unless the total is below 10.
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
