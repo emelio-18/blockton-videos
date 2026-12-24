@@ -152,6 +152,8 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    Seen 23 Dec 2026 (evening): the 10-post cap counts scheduled posts across ALL channels of the org, not per channel:
    after a YouTube post sent (9 YouTube + 1 TikTok scheduled) YouTube was still refused at "10 of 10". So once the
    TikTok post is created, expect the YouTube one to need the draft fallback unless the total is below 10.
+   Seen 24 Dec 2026 (twice): with 10 YouTube posts scheduled, a TikTok customScheduled post was still ACCEPTED, and only
+   YouTube was refused at "10 of 10". So the cap looks per channel after all; still create TikTok first, then YouTube (draft if refused).
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
