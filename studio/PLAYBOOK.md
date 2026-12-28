@@ -8,7 +8,7 @@ The owner is Stan (Jamaica). He is not watching: never stop to ask him anything;
 - Blender + code only. Never Higgsfield or any AI video generator.
 - "Perfect rendering": check the work (stills at full size, speech check, final-file checks) before it goes out.
 - Not made for kids, and no 18+ restriction. Public.
-- 720x1280, 30 fps, 20-25 s (shorter = more people watch to the end and rewatch; this is what YouTube rewards).
+- 720x1280, 30 fps, 45-60 s (dramatic story style, see section 1).
 - New story every time: read `studio/episodes.json` and never repeat a premise.
 - After posting, give a title + description for TikTok, YouTube Shorts and Instagram (Instagram is posted by Stan by hand).
 
@@ -20,34 +20,44 @@ The repo is github.com/emelio-18/blockton-videos (public). If it is not already 
 Everything below runs in `/home/claude/work`. `ref/` holds two earlier full episodes (ep3, ep4) to borrow from
 (paths inside them say /home/claude/ep3 or ep4; change to /home/claude/work if you copy code).
 
-## 1. Story + narration (≈20 min)
-Format that works (measured: "10 Words A Day" got 1,255 YouTube views, 18 s average TikTok watch):
-- Line 1 is the hook: "In this village, <one strange rule with a NUMBER>." The number is shown floating above heads all episode.
-- COLD OPEN (required, Dec 2026 stats: almost every video stalls at ~1,200 views = people swipe in the first second):
-  the first frame and the whole of line 1 show the CRAZIEST moment of the episode (a flash-forward of the climax:
-  Grandma flying, the hat tower falling, coins exploding…), mid-action, big and centred, with a sound hit at t=0.
-  No calm establishing shot, no slow camera move at the start. At the end of line 1, hard cut back to the start of the story.
-  How: make a shot at time 0 that calls the climax shot's function with a shifted time (e.g. `def X0(t): CLIMAX(t+offset)`)
-  and choose the offset so frame 0 is already the peak of the action. Start narration at ~0.05 s, no lead-in silence.
-- What has worked best: "The Tallest Person Is King" got ~3x the normal views. Prefer premises with a COMPETITION,
-  CHEATING, and EVERYONE FIGHTING OVER ONE PRIZE (a title, a crown, the last of something), with a visible score/number.
-- Escalate with 2-3 villagers bending the rule (Uncle, Grandma, the narrator "I" = hero, girl, v1, v2, grandpa).
-- Grandma usually wins in a surprising way. The white duck (red scarf) is always the final twist,
-  and speaks ONE short line in a deep voice (id `D1`, e.g. "Too tall.", "Bless you.", "Your turn.").
-- ENDING (from Stan's YouTube retention graphs, Dec 2026): on every video the audience falls off a cliff in the last 2-3 s,
-  exactly when the spoken "Comment A if… B if…" line and the A/B card scene play. People who stay that long would otherwise
-  loop and rewatch (his best videos average 94-102% of their length watched, so loops are what push them).
-  So: NO spoken comment line and NO separate A/B card scene. The duck's line (`D1`) is the LAST thing, then a hard cut back
-  to frame 0 within 0.3 s (no fade, no hold, no music tail). Show the A/B question only as on-screen text/cards that pop in
-  DURING the duck's line (template caps.py already does this: set `CTA=(a,b)` at its top); the question also goes in the post text and the
-  pinned comment. Best: make the duck's line or the last narration flow straight into the hook so the loop is seamless.
-- Delete the `L15` line from voice.py's list; keep the phoneme fix code harmless. Keep ~10-12 lines, 8-10 words max per line, total 20-25 s (≈600-750 frames; shorter render too).
+## 1. Story + narration (≈30 min)
+STORY STYLE (Stan, 28 Dec 2026): dramatic, emotional mini-epics, like a Roblox story-animation he sent
+(a boy who carries dinner every night to a masked prisoner in 1,000 chains, under a one-armed demon king who hasn't
+stood in 10 years; the prisoner turns out to be his mother, who sat in chains for 10 years to protect him, and the
+demon's missing arm is hidden inside the boy's wrapped arm; it ends "He has one arm. I have the other.").
+Keep the blocky Chinese-village world and cast, but tell stories in that style:
+- First person. The narrator ("I", the hero) has a name and a visible MYSTERY on his body or life
+  (a wrapped arm, a mask, a locked box, a scar, a job nobody else will do).
+- Line 1 drops you into a world with a dark/strange fact and a hook: e.g. "The dragon won, and every night I carry rice
+  to the one thing it fears." (it may start "In this village…", but it does not have to). Show a number on screen when it helps
+  (years, chains, soldiers), as an open loop.
+- Plant 2-3 mysteries in the first 15 s (who is the prisoner? why hasn't the king moved? what's under my wrap?).
+- A THREAT arrives ("But tonight, the butcher followed me down."), the hero is in real danger.
+- REVEAL that turns everything around and answers the planted mysteries one by one, each answer opening the next
+  question (the protector was his mother; the "monster" was guarding him; the missing thing was on him all along).
+- CLIMAX: the biggest image of the episode (a giant falls, 10,000 soldiers turn, chains break), then a short, quiet,
+  emotional exchange (1-2 lines of dialogue, a second voice is fine).
+- ENDING: a short callback line that ties the first mystery to the last image ("Ten years, she sat down for me.
+  So tonight, I stood up for her."). That line is the LAST thing (see ENDING below).
+- Serious, not jokey. No duck gag is required (the duck can appear as a side character or not at all).
+- Villains/creatures: build them blocky with kit helpers (box/addbox/addsph): giants, a stone general, a dragon, masked
+  guards, chains (rings of boxes), cages, a throne. Big scale contrast (tiny hero vs huge villain) reads well on a phone.
+  Use 'night'/'dusk' light, embers/snow `burst`, low camera angles for the giant, slow push-ins for reveals.
+- Music: tense pads, low drums, a gong at the reveal; let the climax hit hard, the final line sit almost silent.
+- Length: 45-60 s (≈1,350-1,800 frames), ~16-24 short lines. Every 2-4 s a new image or cut.
+- COLD OPEN (still required): frame 0 + line 1 show the most striking image (the chained prisoner, the giant above),
+  big and centred, with a sound hit at t=0; no slow establishing shot. Start narration at ~0.05 s.
+- ENDING (from Stan's retention graphs): audiences leave in the last 2-3 s if anything trails after the story.
+  NO spoken "Comment A…" line, no card scene. The callback line is the last thing, then a hard cut back to frame 0
+  within 0.3 s. Show an A/B question as on-screen text during the last line only (caps.py `CTA=(a,b)`, e.g.
+  "A = she should leave  B = she should stay"); it also goes in the post text and pinned comment.
+- In voice.py, a second speaker can use the `D1` branch pattern (pick a fitting voice); delete the `L15` line.
 - Plain English, short words. The narrator voice is a Mandarin voice reading normal English (slight accent). Do not write broken English.
 
 ### Open and close loops (Stan's rule: every script is written this way)
 Every line must ANSWER the question the last line left in the viewer's head AND open a NEW one ("wait, what?").
 The viewer can never reach a point where nothing is unanswered, so they can't scroll away. Close the last loop only in the
-duck's line, which is the very end of the video (see ENDING above).
+final callback line, which is the very end of the video (see ENDING above).
 How to write it: next to each line, write the question it leaves open. If a line leaves no question (just description),
 cut it or rewrite it. Use turns: "But…", "Then…", "So…", "Until…", "Only one…". Hold back the WHY: show the effect first,
 explain one line later. Keep a visible open loop on screen the whole time (the number above heads, an object everyone wants).
@@ -61,10 +71,13 @@ Example (the sneeze episode, annotated):
   "…they all landed on the duck."        -> so who's rich now? how does Grandma feel?
   "And Grandma? She feels amazing." / duck: "Bless you." -> closes it; hard cut back to the start.
 Avoid a line that closes everything mid-video (e.g. explaining the whole twist early). The twist answer comes in the last 6 s.
-Fresh premise seeds (prefer competition/cheating/one prize; use one, or invent; check episodes.json): whoever has the biggest dumpling is mayor / the last person awake owns the village for a day / the best kite flyer gets the golden roof / the person with the most friends gets the only umbrella / everyone gets one wish per year / laughing makes you float /
-your shadow does your chores / the loudest person sleeps outside / rain only falls on liars / you age backwards on your birthday /
-whoever finds the golden egg rules for a day / every lie makes your hat taller / dumplings grant one hour of flying /
-every step costs a coin / the moon visits the best cook / winter lasts until someone laughs.
+Story seeds in the new style (use one or invent; check episodes.json):
+the girl who feeds the stone giant that guards the village gate, and why it has never opened its eyes /
+I sweep the temple of the sleeping dragon; it only wakes for one name, and it's mine /
+the masked general who lost every battle on purpose to keep one prisoner alive /
+grandma has guarded the well for 60 years; tonight something climbed out /
+the village lantern must never go out; I'm the boy who lights it, and I've never seen my father /
+the emperor's empty throne, and the old servant who still bows to it every morning.
 
 Edit the `L=[...]` list in `voice.py` (id, text, pause after), run `python3 voice.py`.
 It tries several voice blends/speeds and keeps the take the speech checker hears exactly ("match 1.00").
@@ -164,6 +177,6 @@ Short: episode title, when it will post (or links if live), the three titles+des
 Reels caption), and any problem. Send the mp4 with SendUserFile for Instagram.
 
 ## Time budget and fallbacks
-Run starts ~4 h 40 min before the slot. If the render has not started 2 h 15 min before the slot, simplify (fewer/shorter shots,
-keep ≤ 900 frames). Never post a video that failed the checks: if it cannot be fixed in time, post it late rather than broken,
+Run starts ~6 h 40 min before the slot (render of 1,500-1,800 frames ≈ 3-3.5 h). If the render has not started 4 h before the slot,
+cut it to ≤ 1,350 frames (45 s) by tightening shots. Never post a video that failed the checks: if it cannot be fixed in time, post it late rather than broken,
 and say so. If setup, Buffer or git fails, report exactly what failed to Stan.
