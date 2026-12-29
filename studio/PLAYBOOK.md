@@ -125,6 +125,10 @@ Stay in the turn while it renders (a background program is stopped soon after yo
 - `caps.py`: set `KEY` (highlighted words) and `Y` (caption height per line; default 905, use ~1090-1150 when a face is mid-frame,
   155 for the CTA). `python3 caps.py`. Extra on-screen sound words: see ref/ep4_caps_with_sfx_words.py.
 
+Audio tips (29 Dec 2026): if a line passes in `vo.wav`/`c2.wav` but mis-hears in `mixn.wav`, the limiter is crushing a loud
+onset: LOWER that word in the boost loop (gain .75-.8) instead of lifting it. If voice.py's pause pinning squeezes words
+(a line with commas and a period), fix that line's word times in tl.json from the real silences before scenes/captions.
+
 ## 5. Export + final checks
 `bash export.sh village-<slug>` -> prints missing frames (must be []), black/freeze lines (must be none), −14 LUFS,
 what a listener hears (must match the script), and makes `final.jpg` (27 frames). LOOK at final.jpg (captions on faces? overlaps?).
@@ -167,6 +171,9 @@ If something is wrong and fixable, fix and re-render only the affected frames (d
    TikTok post is created, expect the YouTube one to need the draft fallback unless the total is below 10.
    Seen 24 Dec 2026 (twice): with 10 YouTube posts scheduled, a TikTok customScheduled post was still ACCEPTED, and only
    YouTube was refused at "10 of 10". So the cap looks per channel after all; still create TikTok first, then YouTube (draft if refused).
+   Seen 29 Dec 2026: YouTube create_post (customScheduled) was refused with "Automatic publishing to YouTube is not available
+   on the Free plan right now". TikTok still scheduled fine. Fallback used: `saveToDraft: true` with full YouTube metadata
+   (accepted); tell Stan the draft needs scheduling by hand (or a plan upgrade).
 5. Confirm with `get_post` (status scheduled, or sent + externalLink if shareNow).
 Text style: YouTube text ends `#shorts #inthisvillage #storytime #animation #roblox`; TikTok text uses CAPS on key words,
 emojis, "Comment A … or B … 👇" and ends `#inthisvillage #storytime #roblox #animation #fyp`.
