@@ -51,4 +51,7 @@ First-person kid narrator, dark fantasy, Roblox-style blocky world, night palett
 11. Buffer (org 6b1744f496e194e446833873): YouTube "Old Blockton" 6b1745805ead0a865d4ea149 -> type regularVideo, title, categoryId "24",
     madeForKids false, privacy public, notifySubscribers true, dueAt 20:00 -05:00. TikTok "blockton3" 6b1745c05ead0a865d4ea752 -> teaser,
     same time. YouTube allows ~3 posts / 24 h; if Buffer says daily limit, move it later.
+    Since Dec 31 2026 Buffer's Free plan refuses automatic YouTube publishing: try schedulingType automatic first; if it says
+    "not available on the Free plan", create the YouTube post with schedulingType notification (Buffer pings Stan at 20:00 to tap publish)
+    and tell him. TikTok automatic still works.
 12. SendUserMessage to Stan: titles + descriptions (YouTube, TikTok, Instagram), pinned comment, thumbnail file, links once live.
