@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time setup on a fresh machine: python packages, voice + speech-check models, and a clean work folder.
 set -e
-pip install --break-system-packages -q bpy==5.3.0 kokoro-onnx==0.6.1 sherpa-onnx soundfile scipy numpy pillow fonttools 2>&1 | tail -2 || true
+pip install --break-system-packages -q bpy==5.3.0 kokoro-onnx==0.6.1 sherpa-onnx soundfile scipy numpy pillow fonttools opencv-python-headless 2>&1 | tail -2 || true
 command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq ffmpeg)
 command -v montage >/dev/null || (apt-get update -qq && apt-get install -y -qq imagemagick)
 M=/home/claude/models; mkdir -p $M/tts $M/asr
