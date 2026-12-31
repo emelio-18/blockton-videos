@@ -4,12 +4,18 @@ Sound effects are added from keywords in each line, plus anything in a shot's "s
 import json, os, sys, re, subprocess, numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import synth as S
-from synth import bp, verb
+from synth import bp
+from scipy.signal import oaconvolve
 from story import load, at_time, W
 from scipy.signal import resample_poly
 SR = 48000; S.mf = lambda m: 440 * 2 ** ((m - 69) / 12); mf = S.mf; rng = np.random.default_rng(7)
 ST, TL = load(); DUR = TL['dur']; N = int(DUR * SR) + SR; S.N = N
-mus = np.zeros((N, 2)); fx = np.zeros((N, 2))
+mus = np.zeros((N, 2), np.float32); fx = np.zeros((N, 2), np.float32)
+def verb(x, d=1.6, g=0.2, hi=5000):
+    n = int(d * SR); ir = np.stack([bp(rng.normal(size=n), 250, hi) * np.exp(-np.arange(n) / SR * 5.2 / d) for _ in (0, 1)], 1); ir /= np.sqrt((ir ** 2).sum(0))
+    out = x.copy()
+    for c in (0, 1): out[:, c] += (g * oaconvolve(x[:, c].astype(np.float32), ir[:, c].astype(np.float32))[:len(x)]).astype(np.float32)
+    return out
 put = S.put
 def tone(m, d, harm=(1, .5, .25), at=.4, rel=1.2, vib=0):
     t = np.arange(int(d * SR)) / SR; f = mf(m) * (1 + vib * .004 * np.sin(2 * np.pi * 5 * t))
@@ -48,8 +54,9 @@ CH = {  # chord roots/notes (midi) per mood, 4 chords cycling
 secs = ST.get('music', [{"at": "L1", "mood": "tense"}])
 bounds = [at_time(TL, s['at']) for s in secs] + [DUR]
 def section(mood, a, b):
-    out = np.zeros((N, 2)); d = b - a
-    if mood == 'silent' or d < .5: return out
+    d = b - a
+    if mood == 'silent' or d < .5: return
+    L0 = int((d + 3) * SR); out = np.zeros((L0, 2), np.float32); S.N = L0; b0 = b; a0 = a; b = d; a = 0.0
     cl = {'calm': 8, 'sad': 8, 'tense': 6, 'epic': 4}[mood]; t = a; k = 0
     while t < b:
         dd = min(cl + 1.5, b - t + 1.5); ch = CH[mood][k % 4]
@@ -72,15 +79,13 @@ def section(mood, a, b):
                 if tt < b and j % 8 in (0, 3, 4, 6): put(out, taiko() * (.55 if j % 8 == 0 else .35), tt, 1, pan=(-.2 if j % 2 else .2))
             put(out, S.shk() * .1, t + .25)
         t += cl; k += 1
-    # fade the section edges
-    i0, i1 = int(a * SR), int(min(b + 1.5, DUR) * SR); f = int(1.5 * SR)
-    out[:i0] = 0; out[i1:] = 0; ramp = np.linspace(0, 1, f)[:, None]
-    if i0 + f < N: out[i0:i0 + f] *= ramp
-    if i1 - f > 0: out[i1 - f:i1] *= ramp[::-1]
-    return out
+    # fade the section edges, then add it into the score
+    f = int(1.5 * SR); i1 = min(L0, int((d + 1.5) * SR)); out[i1:] = 0; ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
+    out[:f] *= ramp; out[i1 - f:i1] *= ramp[::-1]
+    j = int(a0 * SR); k = min(N, j + L0); mus[j:k] += out[:k - j]; S.N = N
 for s, a, b in zip(secs, bounds[:-1], bounds[1:]):
-    mus += section(s['mood'], a, b); print('music', s['mood'], round(a), round(b), flush=True)
-mus += np.stack([S.swind(DUR + 1)[:N]] * 2, 1) * .05  # wind bed
+    section(s['mood'], a, b); print('music', s['mood'], round(a), round(b), flush=True)
+w_ = S.swind(DUR + 1)[:N].astype(np.float32) * .05; mus[:len(w_), 0] += w_; mus[:len(w_), 1] += w_; del w_  # wind bed
 # ------------------------------------------------------------------ sound effects from keywords
 it = {i['id']: i for i in TL['items']}
 def word_t(item, pat):
@@ -106,9 +111,9 @@ fx = verb(fx, 1.4, .25)
 # ------------------------------------------------------------------ voice + ducking
 vo, vsr = sf.read(f'{W}/vo.wav'); vo = resample_poly(vo, SR, vsr); v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
 env = np.sqrt(np.convolve(v ** 2, np.ones(int(.3 * SR)) / (.3 * SR), 'same')); env = np.clip(env / .08, 0, 1)
-mus *= (1 - .55 * env)[:, None]
-vs = verb(np.stack([v, v], 1), 1.1, .07, 4500)
-mix = vs * 1.0 + mus * .5 + fx * .6
+mus *= (1 - .4 * env)[:, None].astype(np.float32)
+vs = verb(np.stack([v, v], 1).astype(np.float32), 1.1, .07, 4500)
+mix = vs * 1.0 + mus * .2 + fx * .5
 mix[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))[:, None]
 mix = mix[:int(DUR * SR)]; mix /= max(1e-6, np.abs(mix).max()) / .9
 sf.write(f'{W}/mix.wav', mix, SR, subtype='PCM_24')

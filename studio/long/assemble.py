@@ -12,7 +12,7 @@ FONTDIR = os.path.join(HERE, '..', 'template', 'capfont')
 # ------------------------------------------------------------------ captions
 def ass(path, vertical=False, t_end=None, shift=0.):
     PX, PY = (720, 1280) if vertical else (1280, 720)
-    size, y = (78, 1010) if vertical else (60, 628)
+    size, y = (80, 1120) if vertical else (74, 622)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {PX}
@@ -53,7 +53,9 @@ _cache = {}
 def still(sid):
     if sid not in _cache:
         if len(_cache) > 3: _cache.clear()
-        im = cv2.imread(f'{W}/stills/{sid}.png'); assert im is not None, f'missing still {sid}'
+        im = cv2.imread(f'{W}/stills/{sid}.png')
+        if im is None and os.environ.get('ALLOWPV'): im = cv2.imread(f'{W}/preview/{sid}.jpg')
+        assert im is not None, f'missing still {sid}'
         _cache[sid] = cv2.resize(im, (1472, 828), interpolation=cv2.INTER_AREA) if im.shape[1] != 1472 else im
     return _cache[sid]
 def kb(img, mv, u, out=(OW, OH)):
@@ -84,7 +86,7 @@ def frame_at(t, out=(OW, OH)):
             v = ((t - a) - len(fr) / FPS) / max(.01, (b - a) - len(fr) / FPS); im = kb(cv2.resize(im, (1472, 828)), 'in', v * .5, out)
         img = im
     else: img = kb(still(sid), s.get('mv', 'in'), u, out)
-    if t < .5: img = (img * (t / .5)).astype(np.uint8)
+    if t < .25: img = (img * (t / .25)).astype(np.uint8)
     return img
 def encode(path, frames, n, size, vf_extra, audio, a_start=0., dur=None, crf=23, maxrate='640k', af='anull'):
     w, h = size
@@ -114,7 +116,7 @@ elif MODE == 'teaser':
             return base.astype(np.uint8)
         img = frame_at(t); big = cv2.resize(img, (2276, 1280)); x0 = (2276 - 720) // 2
         bgv = cv2.GaussianBlur(big[:, x0:x0 + 720], (0, 0), 22) * .55; out = bgv.astype(np.uint8)
-        fg = cv2.resize(img, (720, 405)); out[300:705] = fg; return out
+        fg = cv2.resize(img, (1351, 760)); xs = (1351 - 720) // 2; out[270:1030] = fg[:, xs:xs + 720]; return out
     cap = ass(None, vertical=True, t_end=te)
     f = lambda t: f"{int(t // 3600)}:{int(t // 60 % 60):02d}:{t % 60:05.2f}"
     for k, (tx, y) in enumerate((("FULL STORY", 520), ("ON YOUTUBE", 620), ("{\\c&H2FD4FF&}OLD BLOCKTON", 760))):
@@ -125,3 +127,6 @@ elif MODE == 'teaser':
     print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,size', '-of', 'compact', f'{W}/teaser.mp4'], capture_output=True, text=True).stdout)
 elif MODE == 'frame':
     t = float(sys.argv[2]); cv2.imwrite(f'{W}/check_{t:g}.jpg', frame_at(t))
+elif MODE == 'clip':  # python3 assemble.py clip 10 25 -> WORK/clip.mp4 (with captions) for checking
+    a0, b0 = float(sys.argv[2]), float(sys.argv[3]); open(f'{W}/cap_c.ass', 'w').write(ass(None, shift=a0)); n = int((b0 - a0) * FPS)
+    encode(f'{W}/clip.mp4', lambda i: frame_at(a0 + i / FPS), n, (OW, OH), f"ass={W}/cap_c.ass:fontsdir={FONTDIR},", f'{W}/mixn.wav', a_start=a0, dur=b0 - a0)

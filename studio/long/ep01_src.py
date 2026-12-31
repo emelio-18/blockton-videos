@@ -17,7 +17,7 @@ cast = {
 }
 voices = {"n": {"mix": ["zm_yunxi", "am_eric"], "rs": 1070}, "gran": {"voice": "bf_lily", "rs": 1060},
           "old": {"voice": "bm_george", "rs": 1080}, "gor": {"voice": "am_onyx", "rs": 1160}, "dad": {"voice": "am_fenrir", "rs": 1070},
-          "lord": {"voice": "bm_lewis", "rs": 1230}, "beast": {"voice": "am_onyx", "rs": 1280}}
+          "lord": {"voice": "bm_lewis", "rs": 1230}, "beast": {"voice": "am_onyx", "rs": 1170}}
 # ---------------------------------------------------------------- helpers
 def C(c, pose='idle', x=0, y=0, z=0, ry=0, face='flat', **k): d = dict(c=c, pose=pose, x=x, y=y, z=z, ry=ry, face=face); d.update(k); return d
 def cam(on=None, shot='med', **k): d = dict(shot=shot); d.update(k); d['on'] = on if on is not None else (0, 0, 2); return d
@@ -34,7 +34,7 @@ def cell(cast_, cm, **k): d = dict(set='cell', light='dark', cast=cast_, cam=cm)
 def battle(cast_, cm, **k): d = dict(set='battle', light='dusk', cast=cast_, cam=cm); d.update(k); return d
 LORD_RIM = C('lord', 'sit', 0, 25, 17.6); THRONE_RIM = dict(p='throne', x=0, y=24, z=14)
 LORD_HALL = C('lord', 'sit', 0, 26.6, 5.4)
-ARMY = dict(p='army', x=0, y=24, rows=16, cols=44, face=180)
+ARMY = dict(p='army', x=0, y=24, rows=16, cols=44, face=0)
 BOWL = lambda x=0, y=1.8: dict(p='bowl', x=x, y=y, z=.16, s=.8)
 L = []
 def ln(sp, text, shot, gap=.38, **k): L.append((sp, text, shot, gap, k))
@@ -42,7 +42,7 @@ n = lambda *a, **k: ln('n', *a, **k)
 # ---------------------------------------------------------------- COLD OPEN
 n("Tonight, ten thousand demons turned around at the same time.", battle([C('kai', 'stand', 0, 0, ry=180)], cam('kai', pos=(3, -8, 5), look=(0, 20, 4), lens=28), props=[ARMY]), mv='in')
 n("And every single one of them was looking at me.", pit([C('kai', 'stand', 0, -1, face='shock')], cam('kai', 'close', az=10)), mv='in')
-n("All because of the little bell I've worn around my neck since the day I was born.", pit([C('kai', 'stand', 0, -1, face='sad')], cam('kai', 'xclose', dz=-.75, az=-15)), mv='in')
+n("All because of the little bell I've worn around my neck since the day I was born.", pit([C('kai', 'stand', 0, -1, face='sad')], cam('kai', 'xclose', dz=-.88, az=-15)), mv='in')
 n("To understand why, you need to know what I do every single night.", pit([C('kai', 'walk', **stair(8))], cam('kai', 'wide', az=faz(8, -30))), mv='right')
 n("So let me go back to the beginning.", vil([], cam((0, 6, 3), 'wide', dist=34, h=10)), mv='in', gap=.8)
 # ---------------------------------------------------------------- CH1 THE WALK
@@ -115,7 +115,7 @@ n("That was me breaking rule number three. And I paid for it.", vil([C('kai', 's
 n("By the next morning, the whole village knew. The beast boy talks to the monster.", vil([C('kid1', 'point', -2, 2, ry=200, face='happy'), C('kid2', 'point', 2, 2, ry=160, face='happy'), C('mei', 'stand', 0, 4, ry=180, face='sad')], cam((0, 2, 2.5), dist=10, h=2)), mv='in')
 n("But a week later, I found a rice cake on our doorstep, wrapped in a leaf.", vil([], cam((0, -1.5, .4), pos=(0, -3.6, 1.4), look=(0, -1.5, .3), lens=45), props=[dict(p='bowl', x=0, y=-1.5, z=.1, s=.7)]), mv='in')
 n("There was a note under it. It said, sorry. My father made me.", vil([C('kai', 'kneel', 0, 0, face='smile')], cam('kai', 'close', az=-20)), mv='in')
-n("It was signed, Mei. I still have that note.", vil([C('mei', 'stand', 0, 6, ry=180, face='smile')], cam('mei', 'wide', az=10)), mv='out', gap=.8)
+n("The note was from Mei. I still keep it under my pillow.", vil([C('mei', 'stand', 0, 6, ry=180, face='smile')], cam('mei', 'wide', az=10)), mv='out', gap=.8)
 n("So mostly, it's just me, Grandma, and the beast.", vil([C('kai', 'stand', 0, 0, ry=0, face='sad')], cam('kai', 'wide', dist=26, h=6)), mv='out', gap=.7)
 n("I asked Grandma about my parents once. She said they left when I was a baby.", vil([C('gran', 'sit', -1.3, 0, ry=-60, face='flat'), C('kai', 'stand', 1.2, -.3, ry=60, face='sad')], cam((0, 0, 2), dist=9, h=1.2, az=15)), mv='in')
 n("She says it the same way every time. Like she practiced it.", vil([C('gran', 'sit', 0, 0, face='flat')], cam('gran', 'close', az=10)), mv='in')
@@ -189,7 +189,7 @@ n("I didn't answer. He laughed. And then he started coughing.", cell([C('old', '
 ln('old', "Twelve years ago, a warrior walked into the Iron Lord's hall. Alone.", hall([C('dad', 'walk', 0, 2, ry=180, scale=1), LORD_HALL], cam((0, 10, 4), pos=(0, -10, 5), look=(0, 20, 6), lens=26), light='dark'), mv='in')
 ln('old', "They called him the Wolf of Ashfall. Strongest man who ever lived in your village.", hall([C('dad', 'stand', 0, 2, ry=180, scale=1, face='angry')], cam('dad', 'med', az=150), light='dark'), mv='in')
 ln('old', "And he walked out with the one thing the Lord can't live without.", hall([C('dad', 'run', 0, 6, face='angry')], cam('dad', 'med', az=-20), light='dark', props=[dict(p='orb', on='dad', hand='R', col='#ff2a2a', glow=10, s=.5)]), mv='in')
-ln('old', "His heart.", hall([], cam((0, 0, 2), pos=(0, -3, 2.2), look=(0, 0, 2), lens=45), props=[dict(p='orb', x=0, y=0, z=2, col='#ff2a2a', glow=10, s=.7)], light='dark'), mv='in', gap=.9)
+ln("old", "The Lord's own heart.", hall([], cam((0, 0, 2), pos=(0, -3, 2.2), look=(0, 0, 2), lens=45), props=[dict(p='orb', x=0, y=0, z=2, col='#ff2a2a', glow=10, s=.7)], light='dark'), mv='in', gap=.9)
 ln('old', "Without it, the Lord is too weak to stand. That's why he sits.", pit([LORD_RIM], cam('lord', 'med', az=30), props=[THRONE_RIM]), mv='in')
 ln('old', "He tore the world apart looking for that warrior. And he found him.", battle([C('guard', 'walk', 0, 0)], cam((0, 24, 3), pos=(-14, -6, 6), look=(0, 22, 3), lens=26), props=[ARMY | {'face': 0}]), mv='left')
 ln('old', "But he never found the heart. They say it's hidden somewhere it can still beat.", cell([C('old', 'sit', 0, 2, face='talk')], cam('old', 'xclose', az=0)), mv='in', gap=.8)
@@ -250,7 +250,7 @@ n("He looked exactly like me.", pit([C('dad', 'stand', 0, 6, face='flat')], cam(
 ln('dad', "Hello, Kai.", pit([C('dad', 'stand', 0, 6, face='smile')], cam('dad', 'close', az=-15)), mv='in', gap=1.0)
 n("Gorrak moved first. He swung his hook with everything he had.", pit([C('gorrak', 'fight', 0, -1, ry=180), C('dad', 'stand', 0, 6, face='angry')], cam('gorrak', 'ots', **{'from': 'gorrak'}) | {'on': 'dad'}, props=[dict(p='hook', on='gorrak', hand='R', s=2.2, rot=(90, 0, 0))]), mv='in')
 n("My father didn't dodge. He just raised one hand.", pit([C('dad', 'stand', 0, 6, face='angry', p={'aR': (150, 0, 0)})], cam('dad', 'low', dist=12)), mv='up', gap=.5)
-n("And hit him. Once.", pit([C('dad', 'stand', 0, 6, face='angry', p={'aR': (150, 0, 0)}), C('gorrak', 'fight', 0, 1, ry=180)], cam((0, 3, 4), pos=(14, 0, 5), look=(0, 3, 5), lens=28)), mv='none',
+n("And hit him. Once.", pit([C('dad', 'stand', 0, 6, face='angry', p={'aR': (150, 0, 0)}), C('gorrak', 'fight', 0, 1, ry=180)], cam((0, 3, 4), pos=(17, -7, 10), look=(0, 2, 9), lens=17)), mv='none',
   anim=dict(dur=2.0, shake=1.2, to={'cast': {'dad': {'p': {'aR': (90, 0, 0), 'lean': 18}}, 'gorrak': {'y': -14, 'z': 6, 'pose': 'fall', 'p': {'pitch': -70}}}}), gap=.8)
 n("Gorrak flew across the pit, and hit the wall so hard the bricks cracked.", pit([C('gorrak', 'lie', 0, -17)], cam('gorrak', 'med', az=150, h=4)), mv='in')
 n("He didn't get up. And twenty demons ran for the stairs.", pit([C('guard', 'run', **dict(stair(3), ry=110 + 12.6 + 180)), C('guard2', 'run', **dict(stair(6), ry=110 + 25.2 + 180))], cam('guard', 'wide', az=faz(4))), mv='left', gap=.9)
@@ -287,8 +287,8 @@ n("And for the first time in twelve years, he stood up.", pit([LORD_RIM], cam('l
 n("He was taller than the pit was deep.", pit([C('lord', 'stand', 0, 22, 14)], cam('lord', pos=(3, -2, 1.5), look=(0, 22, 27), lens=28), props=[THRONE_RIM]), mv='up', gap=.7)
 n("In the hills, ten thousand torches lit up, all at once.", battle([], cam((0, 30, 3), pos=(0, -10, 6), look=(0, 30, 3), lens=28), props=[ARMY, dict(p='embers', x=0, y=26, z=0, n=300)], light='night'), mv='in')
 n("Up on the rim of the pit, the whole village had come out of their houses. Even Mei.", vil([C('mei', 'stand', 0, 0, face='shock', ry=180), C('kid1', 'stand', -2.5, .5, ry=180), C('kid2', 'stand', 2.5, .5, ry=180)], cam('mei', 'med', az=180, dist=10)), mv='in')
-n("Ten thousand demons turned around. All at the same time.", battle([C('kai', 'stand', 0, 0, ry=180)], cam('kai', 'high', dist=16, h=9, lens=24), props=[ARMY | {'face': 0}]), mv='none',
-  anim=dict(dur=3.0, to={'props': [{'p': 'army', 'face': 180}]}), gap=.6)
+n("Ten thousand demons turned around. All at the same time.", battle([C('kai', 'stand', 0, 0, ry=180)], cam('kai', 'high', dist=16, h=9, lens=24), props=[ARMY | {'face': 180}]), mv='none',
+  anim=dict(dur=3.0, to={'props': [{'p': 'army', 'face': 0}]}), gap=.6)
 n("And every single one of them was looking at me.", pit([C('kai', 'stand', 0, -4, face='shock')], cam('kai', 'close', az=10)), mv='in', gap=.9)
 ln('lord', "Give me back my heart.", pit([C('lord', 'stand', 0, 22, 14, p={'aR': (80, 0, 0)})], cam('lord', 'xclose', az=0)), mv='in', gap=1.0)
 n("My father stood up beside me. He was breathing hard. Twelve years in chains.", pit([C('dad', 'stand', 1.5, -3, face='angry'), C('kai', 'stand', -1.5, -4, face='flat')], cam('dad', 'low', dist=12, az=-10)), mv='up')
