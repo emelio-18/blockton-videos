@@ -40,21 +40,21 @@ L = []
 def ln(sp, text, shot, gap=.38, **k): L.append((sp, text, shot, gap, k))
 n = lambda *a, **k: ln('n', *a, **k)
 # ---------------------------------------------------------------- COLD OPEN
-n("Tonight, ten thousand demons turned around at the same time.", battle([C('kai', 'stand', 0, 0, ry=180)], cam('kai', pos=(3, -8, 5), look=(0, 20, 4), lens=28), props=[ARMY]), mv='in')
-n("And every single one of them was looking at me.", pit([C('kai', 'stand', 0, -1, face='shock')], cam('kai', 'close', az=10)), mv='in')
-n("All because of the little bell I've worn around my neck since the day I was born.", pit([C('kai', 'stand', 0, -1, face='sad')], cam('kai', 'xclose', dz=-.88, az=-15)), mv='in')
-n("To understand why, you need to know what I do every single night.", pit([C('kai', 'walk', **stair(8))], cam('kai', 'wide', az=faz(8, -30))), mv='right')
-n("So let me go back to the beginning.", vil([], cam((0, 6, 3), 'wide', dist=34, h=10)), mv='in', gap=.8)
+n("Tonight, ten thousand demons turned around at the same time.", battle([C('kai', 'stand', 0, 0, ry=180)], cam('kai', pos=(3, -8, 5), look=(0, 20, 4), lens=28), props=[ARMY | {'face': 180}]), mv='none', anim=dict(dur=99, to={'props': [{'p': 'army', 'face': 0}], 'cam': {'pos': (2.4, -5.5, 4.6)}}))
+n("And every single one of them was looking at me.", pit([C('kai', 'stand', 0, -1, face='shock')], cam('kai', 'close', az=10)), mv='none', anim=dict(dur=99, blink=['kai'], blinks=[.7], to={'cam': {'zoom': .8, 'az': 2}, 'cast': {'kai': {'p': {'head': (-8, 0, 0)}}}}))
+n("All because of the little bell I've worn around my neck since the day I was born.", pit([C('kai', 'stand', 0, -1, face='sad')], cam('kai', 'xclose', dz=-.88, az=-15)), mv='none', anim=dict(dur=99, to={'cam': {'zoom': .82, 'az': -5}}))
+n("To understand why, you need to know what I do every single night.", pit([C('kai', 'walk', **stair(8))], cam('kai', 'wide', az=faz(8, -30))), mv='none', anim=dict(dur=99, walk=['kai'], to={'cast': {'kai': stair(6.6)}, 'cam': {'az': faz(6.6, -30)}}))
+n("So let me go back to the beginning.", vil([], cam((0, 6, 3), 'wide', dist=34, h=10)), mv='none', gap=.8, anim=dict(dur=99, to={'cam': {'dist': 27, 'h': 8, 'az': 10}}))
 # ---------------------------------------------------------------- CH1 THE WALK
-n("My name is Kai. I'm twelve years old, and I live in Ashfall village.", vil([C('kai', 'stand', 0, 0, face='smile')], cam('kai', 'med', az=-15)), mv='in')
-n("Every night, when the moon slips behind the mountain, Grandma hands me one bowl of rice.", vil([C('gran', 'reach', -1.2, 0, ry=-70, face='smile'), C('kai', 'reach', 1.4, 0, ry=70, face='flat')], cam((0, 0, 2.6), dist=9, h=1, lens=35), props=[dict(p='bowl', x=.1, y=-.4, z=2.3, s=.7)]), mv='in')
-n("Then I walk to the edge of the giant pit in the middle of our village.", pit([C('kai', 'walk', **stair(21))], cam('kai', 'low', az=faz(21), dist=16)), mv='down')
-n("And I go down. One thousand steps. All the way to the bottom.", pit([C('kai', 'walk', **stair(14))], cam('kai', 'med', az=faz(14, 25))), mv='left')
-n("Nobody else in the village is allowed to go down there. Only me.", pit([C('kai', 'walk', **stair(6))], cam('kai', 'high', az=faz(6, -20))), mv='in')
-n("At the bottom, there's something sitting in the dark.", pit([BEAST], cam('beast', 'wide', az=8), props=[CHAINS], light='dark'), mv='in', gap=.6)
-n("It's held down by one thousand chains. I counted them once. It took me the whole night.", pit([BEAST], cam('beast', 'wide', az=-30, h=12), props=[CHAINS]), mv='right')
-n("It's taller than our house. It wears an iron mask with horns, and its eyes glow like coals.", pit([BEAST], cam('beast', 'close', az=10, dz=-.5), props=[CHAINS]), mv='in')
-n("And every night, the moment my foot touches the last step, those eyes open.", pit([BEAST], cam('beast', 'xclose', az=0, dz=-.3), props=[CHAINS]), mv='in', gap=.6)
+n("My name is Kai. I'm twelve years old, and I live in Ashfall village.", vil([C('kai', 'stand', 0, 0, face='smile')], cam('kai', 'med', az=-15)), mv='none', anim=dict(dur=99, blink=['kai'], blinks=[.2, .85], to={'cam': {'az': -5, 'zoom': .88}, 'cast': {'kai': {'p': {'aR': (160, 15)}}}}))
+n("Every night, when the moon slips behind the mountain, Grandma hands me one bowl of rice.", vil([C('gran', 'reach', -1.2, 0, ry=-70, face='smile'), C('kai', 'reach', 1.4, 0, ry=70, face='flat')], cam((0, 0, 2.6), dist=9, h=1, lens=35), props=[dict(p='bowl', x=-.3, y=-.4, z=2.3, s=.7)]), mv='none', anim=dict(dur=99, blink=['gran', 'kai'], blinks=[.6], to={'props': [{'p': 'bowl', 'x': .55}], 'cam': {'dist': 8, 'az': 8}}))
+n("Then I walk to the edge of the giant pit in the middle of our village.", pit([C('kai', 'walk', **stair(21))], cam('kai', 'low', az=faz(21), dist=16)), mv='none', anim=dict(dur=99, walk=['kai'], to={'cast': {'kai': stair(19.6)}, 'cam': {'az': faz(19.6)}}))
+n("And I go down. One thousand steps. All the way to the bottom.", pit([C('kai', 'walk', **stair(14))], cam('kai', 'med', az=faz(14, 25))), mv='none', anim=dict(dur=99, walk=['kai'], to={'cast': {'kai': stair(12.6)}, 'cam': {'az': faz(12.6, 25)}}))
+n("Nobody else in the village is allowed to go down there. Only me.", pit([C('kai', 'walk', **stair(6))], cam('kai', 'high', az=faz(6, -20))), mv='none', anim=dict(dur=99, walk=['kai'], to={'cast': {'kai': stair(4.6)}, 'cam': {'az': faz(4.6, -20)}}))
+n("At the bottom, there's something sitting in the dark.", pit([BEAST], cam('beast', 'wide', az=8), props=[CHAINS], light='dark'), mv='none', gap=.6, anim=dict(dur=99, to={'cam': {'zoom': .85}}))
+n("It's held down by one thousand chains. I counted them once. It took me the whole night.", pit([BEAST], cam('beast', 'wide', az=-30, h=12), props=[CHAINS]), mv='none', anim=dict(dur=99, to={'cam': {'az': -8, 'h': 9}}))
+n("It's taller than our house. It wears an iron mask with horns, and its eyes glow like coals.", pit([BEAST], cam('beast', 'close', az=10, dz=-.5), props=[CHAINS]), mv='none', anim=dict(dur=99, to={'cam': {'zoom': .85, 'az': 0}, 'cast': {'beast': {'p': {'head': (-6, 8, 0)}}}}))
+n("And every night, the moment my foot touches the last step, those eyes open.", pit([BEAST], cam('beast', 'xclose', az=0, dz=-.3), props=[CHAINS]), mv='none', gap=.6, anim=dict(dur=99, to={'cam': {'zoom': .75}, 'cast': {'beast': {'p': {'head': (-12, 0, 0)}}}}))
 n("The first time I saw it, I was five years old.", pit([C('kai', 'stand', **dict(stair(0), ry=20), face='shock')], cam('kai', 'med', az=faz(0))), mv='in')
 n("I dropped the bowl and ran all the way home, crying.", pit([C('kai', 'run', **dict(stair(4), ry=110 + 4.2 * 4 + 180), face='scream')], cam('kai', 'med', az=faz(4, 40))), mv='left')
 n("Grandma didn't yell at me. She just made another bowl, and walked me back down.", pit([C('gran', 'walk', **stair(3)), C('kai', 'walk', **stair(5), face='sad')], cam('gran', 'med', az=faz(3, 30), dist=10)), mv='right')
@@ -141,7 +141,7 @@ n("And up on the edge of the pit, the Iron Lord's fingers moved.", pit([C('lord'
 n("I tied the bell back on so fast, I burned my fingers on the cord.", vil([C('kai', 'stand', 0, 0, face='scream', p={'aR': (110, 0, 25), 'aL': (110, 0, -25)})], cam('kai', 'close', az=20)), mv='in')
 n("The ringing started again. The roar stopped. And the Lord's hand went still.", pit([LORD_RIM], cam('lord', 'med', az=-15), props=[THRONE_RIM]), mv='out')
 n("Grandma came running into my room, white as a ghost.", vil([C('gran', 'run', 0, 2, face='shock')], cam('gran', 'med', az=-10)), mv='in')
-ln('gran', "Never again, Kai. Promise me. Never, ever again.", vil([C('gran', 'hug', -.6, 0, ry=-80, face='sad'), C('kai', 'hug', .8, 0, ry=80, face='sad')], cam((0, 0, 2.6), dist=7, h=.8, az=15)), mv='in')
+ln('gran', "Never again, Kai. Promise me. Never, ever again.", vil([C('gran', 'hug', -.6, 0, ry=-80, face='sad'), C('kai', 'hug', .8, 0, ry=80, face='sad')], cam((0, 0, 3.2), dist=9, h=1.2, az=20)), mv='in')
 n("I promised her. And I kept that promise for two years.", vil([C('kai', 'stand', 0, 0, face='sad')], cam('kai', 'med', az=-25)), mv='out')
 n("Until the night Gorrak broke it for me.", vil([C('gorrak', 'stand', 0, 2)], cam('gorrak', 'xclose', az=10)), mv='in', gap=1.0)
 n("But a few months after that, the Iron Lord did something he had never done before.", hall([LORD_HALL], cam('lord', 'wide', dist=40, h=10, az=15)), mv='in')
@@ -299,18 +299,42 @@ n("The bell was warm. And it was beating in time with mine.", pit([C('kai', 'sta
 n("The Iron Lord took one step toward the pit. And the whole world shook.", pit([C('lord', 'walk', 0, 21, 14)], cam('lord', pos=(-4, -2, 1.5), look=(0, 21, 26), lens=28), props=[THRONE_RIM]), mv='in', gap=.8)
 n("He has ten thousand demons.", battle([], cam((0, 30, 3), pos=(0, -6, 4), look=(0, 30, 4), lens=26), props=[ARMY]), mv='in', gap=.8)
 n("I have his heart.", pit([C('kai', 'stand', 0, -3, p={'aR': (70, 0, 0)}, face='brave')], cam('kai', 'close', az=12), props=[dict(p='bellitem', on='kai', hand='R', s=1.6, glow=8, rot=(90, 0, 0))]), mv='in', gap=.2)
-# ---------------------------------------------------------------- build json
-shots, lines = [], []
-for i, (sp, text, shot, gap, k) in enumerate(L):
-    lid = f'L{i + 1}'; lines.append(dict(id=lid, sp=sp, text=text, gap=round(gap + .12, 2), speed=.92 if sp == "n" else .95)); s = dict(shot); s['id'] = f's{i + 1:03d}'; s['at'] = lid
-    s['mv'] = k.get('mv', 'in'); a = k.get('anim')
-    if a: s['anim'] = a
-    shots.append(s)
-hl = ["bell", "beast", "chains", "pit", "heart", "gorrak", "iron", "lord", "grandma", "father", "kai", "demons", "soon", "never", "twelve", "thousand", "once", "mask", "ashfall", "rice", "stairs", "steps", "warrior", "roar", "ringing", "mine", "hook", "son", "me"]
 music = [dict(at=a, mood=m) for a, m in (("L1", "tense"), ("L6", "calm"), ("L11", "tense"), ("L15", "sad"), ("L23", "tense"), ("L29", "calm"), ("L36", "tense"), ("L40", "calm"),
   ("L46", "tense"), ("L64", "sad"), ("L77", "calm"), ("L87", "tense"), ("L95", "sad"), ("L99", "tense"), ("L133", "tense"), ("L140", "sad"), ("L149", "tense"), ("L152", "sad"),
   ("L158", "tense"), ("L162", "epic"), ("L180", "tense"), ("L183", "silent"), ("L185", "epic"), ("L191", "sad"), ("L196", "epic"), ("L201", "sad"), ("L222", "epic"))]
+# ---------------------------------------------------------------- build json
+# 10-minute cut (Stan, Dec 31): these lines are left out; ids keep their original numbers.
+DROP = {15, 16, 17, 19, 20, 22, 33, 34, 35, 42, 49, 55, 57, 58, 59, 60, 61, 62, 63, 64, 65, 69, 70, 71, 72, 73, 75, 78, 79, 83, 86, 91, 95, 97,
+        *range(99, 122), 128, 139, 145, 153, 164, 165, 175, 180, 203, 212, 213, 230, 234}
+MV_CAM = {'in': {'zoom': .92}, 'out': {'zoom': 1.08}, 'left': {'az': 8}, 'right': {'az': -8}, 'up': {'dz': .6}, 'down': {'dz': -.6}, 'none': {'zoom': .96}}
+def auto_anim(s):
+    """gentle real motion for a shot that has no hand-made animation: camera drift + the engine's auto character motion"""
+    c = s['cam']; mv = s.get('mv', 'in')
+    if 'pos' in c:
+        P, T = c['pos'], c['look']; d = [T[i] - P[i] for i in range(3)]
+        if mv == 'in' or mv == 'none': to = {'pos': tuple(P[i] + d[i] * (.1 if mv == 'in' else .04) for i in range(3))}
+        elif mv == 'out': to = {'pos': tuple(P[i] - d[i] * .1 for i in range(3))}
+        elif mv in ('left', 'right'):
+            sgn = 1 if mv == 'left' else -1; n = (math.hypot(d[0], d[1]) or 1); to = {'pos': (P[0] - sgn * d[1] / n * 1.2, P[1] + sgn * d[0] / n * 1.2, P[2])}
+        else: to = {'look': (T[0], T[1], T[2] + (.8 if mv == 'up' else -.8))}
+    else:
+        to = dict(MV_CAM.get(mv, {'zoom': .9}))
+        if 'az' in to: to['az'] = c.get('az', 0) + to['az']
+        if 'dz' in to: to['dz'] = c.get('dz', 0) + to['dz']
+    return dict(dur=99, auto=True, to={'cam': to})
+shots, lines = [], []
+for i, (sp, text, shot, gap, k) in enumerate(L):
+    if i + 1 in DROP: continue
+    lid = f'L{i + 1}'; lines.append(dict(id=lid, sp=sp, text=text, gap=round(gap + .12, 2), speed=.92 if sp == "n" else .95)); s = dict(shot); s['id'] = f's{i + 1:03d}'; s['at'] = lid
+    s['mv'] = k.get('mv', 'in'); a = k.get('anim')
+    s['anim'] = dict(a, auto=True) if a else auto_anim(s)
+    shots.append(s)
+kept = [int(x['id'][1:]) for x in lines]
+def fix(a):
+    n = int(a[1:]); return 'L%d' % min(x for x in kept if x >= n)
+music = [dict(at=fix(m['at']), mood=m['mood']) for m in music]
+hl = ["bell", "beast", "chains", "pit", "heart", "gorrak", "iron", "lord", "grandma", "father", "kai", "demons", "soon", "never", "twelve", "thousand", "once", "mask", "ashfall", "rice", "stairs", "steps", "warrior", "roar", "ringing", "mine", "hook", "son", "me"]
 thumb = pit([C('kai', 'stand', -3.4, -7.4, ry=-10, face='shock'), C('beast', 'sit', 0, 6, p={'head': (10, -10, 0)})], cam((0, 0, 0), pos=(-1.2, -16, 2.6), look=(-.5, 4, 7.5), lens=26), props=[CHAINS, dict(p='bowl', on='kai', hand='R', s=.7, rot=(0, 0, 0))], key=dict(pos=(-6, -10, 8), e=900))
-st = dict(target=900.0, thumb=thumb, title="I Feed The Beast In The Pit Every Night", teaser_end="L14", teaser_title="He has been in\\N1,000 chains for\\N12 years", music=music, cast=cast, voices=voices, lines=lines, shots=shots, hl=hl, lead=.3, tail=1.2)
+st = dict(target=600.0, thumb=thumb, title="I Feed The Beast In The Pit Every Night", teaser_end="L14", teaser_title="He has been in\\N1,000 chains for\\N12 years", music=music, cast=cast, voices=voices, lines=lines, shots=shots, hl=hl, lead=.3, tail=1.2)
 json.dump(st, open(f'{W}/story.json', 'w'), indent=0)
 print(len(lines), 'lines', sum(len(x['text'].split()) for x in lines), 'words')

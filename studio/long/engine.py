@@ -4,11 +4,14 @@
   python3 engine.py preview [ids..]   -> WORK/preview/<shot>.jpg small and fast (checking)
   python3 engine.py thumb <shot>      -> WORK/thumb_raw.png 1280x720, high quality
 Env: SPP (samples), WORK (folder with story.json + tl.json)."""
-import sys, os, math, random, json, time
+import sys, os, math, random, json, time, zlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'template'))
 from kit import *
 from story import load, shot_times, W
 ST, TL = load()
+SPEAKER = {'gran': 'gran', 'old': 'old', 'gor': 'gorrak', 'dad': 'dad', 'lord': 'lord', 'beast': 'beast'}
+LINE_SP = {l['id']: l.get('sp', 'n') for l in ST['lines']}
+LINE_DUR = {i['id']: i['e'] - i['s'] for i in TL['items']} if TL else {}
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
 ARGS = sys.argv[2:]
 
@@ -341,7 +344,7 @@ def resolve_cam(cam, chars):
     if cam.get('shot') == 'ots' or 'from' in cam:
         f = headpos(chars[cam['from']]); dv = (tgt - f); dv.z = 0; dv.normalize(); side = Vector((-dv.y, dv.x, 0)) * cam.get('side', 1.4) * chars[cam['from']].scale
         pos = f - dv * 2.2 * chars[cam['from']].scale + side + Vector((0, 0, .5 * chars[cam['from']].scale)); return pos, tgt + Vector((0, 0, cam.get('dz', 0))), cam.get('lens', 35)
-    d = cam.get('dist', d0 * Hh); h = cam.get('h', h0 * Hh); az = R(cam.get('az', 0))
+    d = cam.get('dist', d0 * Hh) * cam.get('zoom', 1); h = cam.get('h', h0 * Hh) * cam.get('zoom', 1); az = R(cam.get('az', 0))
     tgt = tgt + Vector((cam.get('dx', 0), 0, cam.get('dz', 0)))
     if cam.get('shot') == 'low': pos = tgt + Vector((math.sin(az) * d, -math.cos(az) * d, 0)); pos.z = cam.get('z', .7)
     else: pos = tgt + Vector((math.sin(az) * d, -math.cos(az) * d, h))
@@ -374,13 +377,36 @@ def stage_shot(st, chars, s, k=None, t=0.):
         if k is not None and e['c'] in to.get('cast', {}):
             e2 = dict(e); e2.update(to['cast'][e['c']]); kw2 = resolve_pose(c, e2); kw = {a: lerp(kw.get(a, 0 if a not in ('aL', 'aR', 'head') else (0, 0, 0)), kw2.get(a, kw.get(a, 0)), ease(k)) if a in kw2 or a in kw else kw[a] for a in set(kw) | set(kw2)}
             if 'face' in to['cast'][e['c']] and k > .5: e = dict(e, face=to['cast'][e['c']]['face'])
-        if k is not None and an.get('walk') and e['c'] in an.get('walk'):
-            w = math.sin(t * 6.283 * 1.4); kw['lL'] = 24 * w; kw['lR'] = -24 * w; kw['aL'] = (-20 * w, 6); kw['aR'] = (20 * w, 6)
+        moving = e.get('pose') in ('walk', 'run') and 'held_by' not in e and e['c'] not in to.get('cast', {})
+        if k is not None and ((an.get('walk') and e['c'] in an.get('walk')) or (an.get('auto') and moving)):
+            fast = e.get('pose') == 'run'; w = math.sin(t * 6.283 * (2.2 if fast else 1.4)); A = 40 if fast else 24
+            kw['lL'] = A * w; kw['lR'] = -A * w; kw['aL'] = (-A * w, 8 if fast else 6); kw['aR'] = (A * w, 8 if fast else 6)
+            if an.get('auto') and moving:
+                sp_ = (3.2 if fast else 1.5) * c.scale; x0, y0 = e.get('x', 0), e.get('y', 0); rr = math.hypot(x0, y0)
+                if s['set'] == 'pit' and abs(rr - 19.1) < .6 and e.get('z', 0) > .3:  # on the wall stairs: follow them
+                    ang = math.degrees(math.atan2(y0, x0)) % 360; up = abs(((e.get('ry', 0) - ang + 180) % 360) - 180) > 90
+                    ang2 = ang + (1 if up else -1) * math.degrees(sp_ * t / 19.1); ang2 = min(max(ang2, 110), 110 + 4.2 * 21.5)
+                    kw['x'], kw['y'] = math.cos(math.radians(ang2)) * 19.1, math.sin(math.radians(ang2)) * 19.1
+                    kw['z'] = .5 + (ang2 - 110) / 4.2 * 14 / 22; kw['ry'] = ang2 + (180 if up else 0)
+                else:
+                    ry_ = math.radians(e.get('ry', 0)); kw['x'] = x0 + math.sin(ry_) * sp_ * t; kw['y'] = y0 - math.cos(ry_) * sp_ * t
+        elif k is not None and an.get('auto') and 'held_by' not in e and e['c'] not in to.get('cast', {}):
+            br = math.sin(t * 2.1 + zlib.crc32(e["c"].encode()) % 7) * 3; hd = tuple(kw.get('head', (0, 0, 0))) + (0, 0, 0)
+            kw['head'] = (hd[0] + br * .6, hd[1] + 7 * (ease(k) - .5) * (1 if zlib.crc32((s["id"] + e["c"]).encode()) % 2 else -1), hd[2])
+            for side in ('aL', 'aR'):
+                a0 = tuple(kw.get(side, (0, 0, 0))) + (0, 0, 0); kw[side] = (a0[0] + br, a0[1], a0[2])
         if 'held_by' in e:
             bpy.context.view_layer.update(); hp = chars[e['held_by']].arm['R'].matrix_world @ Vector((0, -.2, -1.75))
             kw['x'], kw['y'], kw['z'] = hp.x, hp.y + .7 * c.scale, hp.z - 3.9 * c.scale
         apply_pose(c, kw)
-        f = e.get('face', 'flat'); c.expr(f if f in c.faces else 'flat')
+        f = e.get('face', 'flat')
+        if k is not None and e['c'] in an.get('blink', []) and any(abs(k - b) < .025 for b in an.get('blinks', [.45])): f = 'blink'
+        if k is not None and an.get('auto'):
+            D = s.get('_dur', 4); tb = .4 + (zlib.crc32((s["id"] + e["c"]).encode()) % 100) / 100 * max(.1, D - 1.0)
+            if abs(t - tb) < .07 and f in ('flat', 'smile', 'sad', 'talk', 'happy', 'angry', 'brave', 'sly'): f = 'blink'
+            sp2 = SPEAKER.get(LINE_SP.get(s.get('at'), 'n'))
+            if sp2 == e['c'] and t < LINE_DUR.get(s.get('at'), 0) and f != 'blink': f = 'talk' if int(t * 8) % 2 == 0 else 'flat'
+        c.expr(f if f in c.faces else 'flat')
     for p in PROPS.values(): set_vis_tree(p, False)
     for p in s.get('props', []):
         key = prop_key(p)
@@ -451,7 +477,7 @@ def main():
     shots = ST['shots']; times = {s['id']: (a, b) for s, a, b in shot_times(ST, TL)} if TL else {}
     if MODE == 'preview' and ARGS: shots = [s for s in shots if s['id'] in ARGS]
     if MODE == 'thumb': shots = [dict(ST['thumb'], id='thumb')] if ST.get('thumb') and not ARGS else [s for s in shots if s['id'] == ARGS[0]]
-    if MODE == 'anim': shots = [s for s in shots if s.get('anim')]
+    if MODE == 'anim': shots = [s for s in shots if s.get('anim') and (not ARGS or s['id'] in ARGS)]
     out = {'stills': 'stills', 'preview': 'preview', 'anim': 'anim', 'thumb': '.'}[MODE]; os.makedirs(f'{W}/{out}', exist_ok=True)
     for (sn, so), ss in groups(shots).items():
         todo = []
@@ -471,6 +497,7 @@ def main():
         for s in todo:
             if MODE == 'anim':
                 a, b = times[s['id']]; n = max(1, round(min(s['anim'].get('dur', 99), b - a) * 30)); os.makedirs(f'{W}/anim/{s["id"]}', exist_ok=True)
+                s['_dur'] = n / 30
                 for f in range(1, n + 1):
                     p = f'{W}/anim/{s["id"]}/{f:04d}.png'
                     if os.path.exists(p): continue
